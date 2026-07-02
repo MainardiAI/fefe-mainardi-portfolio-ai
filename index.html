@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fefê Mainardi — AI Production Log</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14110D;
+    --ink-soft:#4A443A;
+    --paper:#EDE6D6;
+    --paper-dim:#E1D7BE;
+    --paper-hi:#F6F2E8;
+    --gold:#B8862F;
+    --rust:#A13324;
+    --line: rgba(20,17,13,0.16);
+    --line-lt: rgba(237,230,214,0.22);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Source Serif 4', Georgia, serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+
+  .display{
+    font-family:'Anton', 'Arial Narrow', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    line-height:0.92;
+  }
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+  }
+
+  /* ---------- Layout shells ---------- */
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 20px;}
+  }
+
+  /* ---------- Top nav ---------- */
+  .topnav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(237,230,214,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .topnav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:64px;
+  }
+  .brand{
+    font-family:'Anton', sans-serif;
+    font-size:18px;
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+  }
+  .navlinks{
+    display:flex; gap:26px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+  }
+  .navlinks a{text-decoration:none; opacity:0.75; transition:opacity .2s;}
+  .navlinks a:hover{opacity:1; color:var(--rust);}
+  @media (max-width:640px){ .navlinks{display:none;} }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:var(--ink);
+    color:var(--paper);
+    padding:96px 0 0 0;
+    overflow:hidden;
+  }
+  .hero .wrap{padding-bottom:56px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    color:var(--gold);
+    margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(40px, 7.4vw, 92px);
+    margin:0 0 28px 0;
+    max-width:15ch;
+  }
+  .hero h1 .accent{color:var(--gold);}
+  .hero-sub{
+    max-width:640px;
+    font-size:19px;
+    line-height:1.6;
+    color:var(--paper-dim);
+    font-style:italic;
+  }
+  .hero-meta{
+    margin-top:44px;
+    display:flex; gap:36px; flex-wrap:wrap;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.06em;
+    color:var(--paper-dim);
+    border-top:1px solid var(--line-lt);
+    padding-top:20px;
+  }
+  .hero-meta span b{color:var(--paper); display:block; font-size:13px; margin-top:4px; font-weight:500;}
+
+  /* Contact-sheet marquee */
+  .contactsheet{
+    position:relative;
+    border-top:1px solid var(--line-lt);
+    background:#0e0c09;
+    padding:10px 0;
+    overflow:hidden;
+  }
+  .strip{
+    display:flex;
+    width:max-content;
+    animation:scroll 42s linear infinite;
+  }
+  .strip img{
+    height:120px; width:150px;
+    object-fit:cover;
+    margin-right:4px;
+    filter:saturate(0.85) contrast(1.05);
+    opacity:0.85;
+  }
+  @keyframes scroll{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .strip{animation:none;}
+  }
+
+  /* ---------- Intro / approach ---------- */
+  .approach{
+    padding:76px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .approach .grid{
+    display:grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap:48px;
+  }
+  @media (max-width:800px){
+    .approach .grid{grid-template-columns:1fr;}
+  }
+  .approach h2{
+    font-size:clamp(26px,3.2vw,34px);
+    margin:0;
+  }
+  .approach p{
+    font-size:17px;
+    line-height:1.75;
+    color:var(--ink-soft);
+    margin:0 0 16px 0;
+  }
+  .approach p:last-child{margin-bottom:0;}
+
+  /* ---------- Case study sections ---------- */
+  .case{
+    padding:88px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .case:nth-of-type(even){
+    background:var(--paper-dim);
+  }
+  .slate{
+    display:flex; flex-wrap:wrap;
+    gap:10px 30px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.06em;
+    color:var(--ink-soft);
+    padding-bottom:18px;
+    margin-bottom:26px;
+    border-bottom:2px solid var(--ink);
+  }
+  .slate div b{
+    display:block;
+    color:var(--ink);
+    font-size:12.5px;
+    margin-top:2px;
+  }
+  .case h3{
+    font-size:clamp(28px,4.6vw,48px);
+    margin:0 0 22px 0;
+    max-width:16ch;
+  }
+  .case .brief{
+    font-size:17px;
+    line-height:1.75;
+    color:var(--ink-soft);
+    max-width:760px;
+    margin-bottom:20px;
+  }
+  .brief-note{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.03em;
+    text-transform:none;
+    color:var(--gold);
+    background:rgba(184,134,47,0.1);
+    border-left:2px solid var(--gold);
+    padding:12px 16px;
+    max-width:760px;
+    margin-bottom:40px;
+    line-height:1.6;
+  }
+
+  .frame-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.05em;
+    color:var(--ink-soft);
+    margin:26px 0 12px 0;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .frame-label::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:var(--line);
+  }
+
+  .imggrid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(240px,1fr));
+    gap:18px;
+  }
+  .card{
+    background:var(--paper-hi);
+    border:1px solid var(--line);
+    overflow:hidden;
+  }
+  .card img, .card video{
+    width:100%; height:auto; display:block;
+  }
+  .card-cap{
+    padding:10px 12px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.03em;
+    color:var(--ink-soft);
+    text-transform:none;
+    border-top:1px solid var(--line);
+  }
+  .card:hover img{transform:scale(1.02);}
+  .card img{transition:transform .35s ease;}
+
+  .vidgrid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(210px,1fr));
+    gap:18px;
+  }
+
+  /* ---------- MEE product case ---------- */
+  .mee{
+    padding:88px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .mee-grid{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:56px;
+    align-items:start;
+    margin-top:8px;
+  }
+  @media (max-width:860px){
+    .mee-grid{grid-template-columns:1fr;}
+  }
+  .badge-live{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.08em;
+    color:var(--rust);
+    border:1px solid var(--rust);
+    padding:5px 10px;
+    margin-bottom:18px;
+  }
+  .badge-live::before{
+    content:"";
+    width:6px; height:6px; border-radius:50%;
+    background:var(--rust);
+    display:inline-block;
+    animation:pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+  .mee-cta{
+    display:inline-flex; align-items:center; gap:10px;
+    background:var(--ink); color:var(--paper);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; letter-spacing:0.06em; text-transform:uppercase;
+    text-decoration:none;
+    padding:15px 22px;
+    margin-top:6px;
+    transition:background .2s;
+  }
+  .mee-cta:hover{background:var(--rust);}
+  .mee-cta::after{content:"↗"; font-size:14px;}
+
+  .twinmock{
+    background:var(--ink);
+    border:1px solid var(--line-lt);
+    padding:0;
+    overflow:hidden;
+  }
+  .twinmock-head{
+    display:flex; align-items:center; gap:10px;
+    padding:16px 18px;
+    border-bottom:1px solid var(--line-lt);
+  }
+  .twinmock-avatar{
+    width:32px; height:32px; border-radius:50%;
+    background:var(--gold);
+    color:var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; font-weight:500;
+  }
+  .twinmock-head div b{
+    display:block; color:var(--paper);
+    font-family:'Source Serif 4', serif;
+    font-size:14px;
+  }
+  .twinmock-head div span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px; color:var(--paper-dim); letter-spacing:0.05em;
+  }
+  .twinmock-body{padding:20px 18px 22px 18px;}
+  .twinmock-msg{
+    color:var(--paper-dim);
+    font-size:14px;
+    line-height:1.6;
+    margin-bottom:18px;
+    font-family:'Source Serif 4', serif;
+    font-style:italic;
+  }
+  .twinmock-chips{
+    display:flex; flex-wrap:wrap; gap:8px;
+  }
+  .twinmock-chips span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    color:var(--paper);
+    border:1px solid var(--line-lt);
+    padding:8px 12px;
+    letter-spacing:0.02em;
+    text-transform:none;
+  }
+
+
+  .tools{
+    padding:80px 0;
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .tools h2{
+    font-size:clamp(26px,3.2vw,34px);
+    margin:0 0 34px 0;
+  }
+  .toolrow{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:1px;
+    background:var(--line-lt);
+    border:1px solid var(--line-lt);
+    margin-bottom:46px;
+  }
+  .toolitem{
+    background:var(--ink);
+    padding:22px 20px;
+  }
+  .toolitem .mono{
+    font-size:11px;
+    color:var(--gold);
+    display:block;
+    margin-bottom:8px;
+  }
+  .toolitem p{
+    margin:0;
+    font-size:14px;
+    line-height:1.55;
+    color:var(--paper-dim);
+    font-family:'Source Serif 4', serif;
+  }
+
+  footer{
+    padding:40px 0 60px 0;
+    background:var(--ink);
+    color:var(--paper-dim);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.04em;
+    border-top:1px solid var(--line-lt);
+  }
+  footer .foot-row{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    padding-top:28px;
+  }
+  footer b{color:var(--paper);}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="wrap">
+    <div class="brand">Fefê Mainardi</div>
+    <div class="navlinks">
+      <a href="#colombo">América — Colombo</a>
+      <a href="#t8">América — 1985</a>
+      <a href="#pickless">Pickless</a>
+      <a href="#mee">MEE</a>
+      <a href="#tools">Tools</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">AI Production Log — São Paulo, Brasil</div>
+    <h1 class="display">Thirty years directing brands.<br>Now I direct <span class="accent">the machine</span> too.</h1>
+    <p class="hero-sub">Three campaigns, three real clients, and one product of my own — built on a shared method: concept, image, video, copy and even a working AI product, generated and directed end-to-end, the same way I'd run any production.</p>
+    <div class="hero-meta">
+      <span>Role<b>Creative Director, Frank&amp;Einstein</b></span>
+      <span>Based<b>São Paulo, Brasil</b></span>
+      <span>Languages<b>PT · EN · ES</b></span>
+      <span>Method<b>Generative AI, start to finish</b></span>
+    </div>
+  </div>
+  <div class="contactsheet">
+    <div class="strip">
+      <img src="assets/img/colombos_hero.jpg" alt="">
+      <img src="assets/img/colombos_diadohamburger.jpg" alt="">
+      <img src="assets/poster/colombos_santaceia.jpg" alt="">
+      <img src="assets/img/colombos_figurinhas.jpg" alt="">
+      <img src="assets/img/t8_streaming.jpg" alt="">
+      <img src="assets/img/t8_emoji.jpg" alt="">
+      <img src="assets/img/colombos_delivery.jpg" alt="">
+      <img src="assets/img/pickless_seexistisse.jpg" alt="">
+      <img src="assets/img/pickless_rock.jpg" alt="">
+      <img src="assets/img/pickless_zipper.jpg" alt="">
+      <img src="assets/img/colombos_convocados.jpg" alt="">
+      <img src="assets/img/pickless_futebol.jpg" alt="">
+      <img src="assets/img/storyboard_4.jpg" alt="">
+      <img src="assets/img/storyboard_7.jpg" alt="">
+      <!-- duplicate for seamless loop -->
+      <img src="assets/img/colombos_hero.jpg" alt="">
+      <img src="assets/img/colombos_diadohamburger.jpg" alt="">
+      <img src="assets/poster/colombos_santaceia.jpg" alt="">
+      <img src="assets/img/colombos_figurinhas.jpg" alt="">
+      <img src="assets/img/t8_streaming.jpg" alt="">
+      <img src="assets/img/t8_emoji.jpg" alt="">
+      <img src="assets/img/colombos_delivery.jpg" alt="">
+      <img src="assets/img/pickless_seexistisse.jpg" alt="">
+      <img src="assets/img/pickless_rock.jpg" alt="">
+      <img src="assets/img/pickless_zipper.jpg" alt="">
+      <img src="assets/img/colombos_convocados.jpg" alt="">
+      <img src="assets/img/pickless_futebol.jpg" alt="">
+      <img src="assets/img/storyboard_4.jpg" alt="">
+      <img src="assets/img/storyboard_7.jpg" alt="">
+    </div>
+  </div>
+</header>
+
+<section class="approach">
+  <div class="wrap">
+    <div class="grid">
+      <h2>Why this exists</h2>
+      <div>
+        <p>Most "AI portfolios" show demos — a pretty render, no client, no stakes. These three didn't work that way. Each one started as a real brief for a real business, went through rounds of client approval, and ran in market: a loyalty promotion, a social content series, a product launch.</p>
+        <p>What changed is the production line behind them. Concept boards, hero visuals, supporting stills, teaser and support films — generated, directed and finished with AI at every stage, with me sitting in the seat a photographer, illustrator and editor used to occupy. The craft judgment is the same thirty years I've always brought; the toolkit is the one I use now.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CASE 01 — AMÉRICA / COLOMBO ================= -->
+<section class="case" id="colombo">
+  <div class="wrap">
+    <div class="slate">
+      <div>Client<b>América Restaurantes</b></div>
+      <div>Project<b>40 Anos — "O Colombo"</b></div>
+      <div>Year<b>2025</b></div>
+      <div>Tool<b>Generative AI — image + video</b></div>
+      <div>Deliverables<b>Key visual, social stills, teaser &amp; support films</b></div>
+    </div>
+
+    <h3 class="display">A 40-year-old brand, turned into a running joke worth collecting</h3>
+    <p class="brief">América — a São Paulo restaurant chain — turned 40, and the brief was a loyalty mechanic dressed up as an event: spend R$120, earn a bill called "o Colombo"; collect ten, unlock a discount. The name did double duty — Christopher Columbus, the "discoverer" of América (the continent, the brand) — and became the spine of the whole campaign, staged as a Renaissance banquet of burgers, steak and delivery bags.</p>
+    <p class="brief-note">Every still and every clip below — the parchment texture, the cast of apostles, the product plating, the aged banknote — was generated and composited with AI. No studio shoot, no food stylist, no location.</p>
+
+    <div class="frame-label">Key visuals &amp; social stills</div>
+    <div class="imggrid">
+      <div class="card">
+        <img src="assets/img/colombos_hero.jpg" alt="Quanto mais Colombos, mais delícias para você — Renaissance banquet key visual">
+        <div class="card-cap">Key visual — "Quanto mais Colombos, mais delícias"</div>
+      </div>
+      <div class="card">
+        <img src="assets/img/colombos_diadohamburger.jpg" alt="Dia do Hambúrguer, Dia de Colombo">
+        <div class="card-cap">"Dia do Hambúrguer, Dia de Colombo"</div>
+      </div>
+      <div class="card">
+        <img src="assets/img/colombos_figurinhas.jpg" alt="Já pensou em pedir figurinhas como acompanhamento?">
+        <div class="card-cap">World Cup sticker tie-in — burger</div>
+      </div>
+      <div class="card">
+        <img src="assets/img/colombos_convocados.jpg" alt="Os convocados do América — steak plate with stickers">
+        <div class="card-cap">"Os convocados do América"</div>
+      </div>
+      <div class="card">
+        <img src="assets/img/colombos_delivery.jpg" alt="Seu delivery ainda mais gostoso — delivery bag with stickers">
+        <div class="card-cap">"Seu delivery ainda mais gostoso"</div>
+      </div>
+    </div>
+
+    <div class="frame-label">Teaser &amp; support films</div>
+    <div class="vidgrid">
+      <div class="card">
+        <video controls preload="metadata" poster="assets/poster/colombos_santaceia.jpg">
+          <source src="assets/video/colombos_santaceia.mp4" type="video/mp4">
+        </video>
+        <div class="card-cap">"Última Ceia" — key visual, animated</div>
+      </div>
+      <div class="card">
+        <video controls preload="metadata" poster="assets/poster/colombos_caindo.jpg">
+          <source src="assets/video/colombos_caindo.mp4" type="video/mp4">
+        </video>
+        <div class="card-cap">"Colombos caindo" — bill drop</div>
+      </div>
+      <div class="card">
+        <video controls preload="metadata" poster="assets/poster/teaser_criativo5.jpg">
+          <source src="assets/video/teaser_criativo5.mp4" type="video/mp4">
+        </video>
+        <div class="card-cap">Campaign teaser</div>
+      </div>
+      <div class="card">
+        <video controls preload="metadata" poster="assets/poster/sustentacao_criativo5.jpg">
+          <source src="assets/video/sustentacao_criativo5.mp4" type="video/mp4">
+        </video>
+        <div class="card-cap">Campaign support film</div>
+      </div>
+      <div class="card">
+        <video controls preload="metadata" poster="assets/poster/doisdelicia_jantar.jpg">
+          <source src="assets/video/doisdelicia_jantar.mp4" type="video/mp4">
+        </video>
+        <div class="card-cap">"Dois Delícia" — dinner offer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CASE 02 — AMÉRICA / T8 1985 ================= -->
+<section class="case" id="t8">
+  <div class="wrap">
+    <div class="slate">
+      <div>Client<b>América Restaurantes</b></div>
+      <div>Project<b>T8 — 1985 Throwback Series</b></div>
+      <div>Year<b>2025</b></div>
+      <div>Tool<b>Generative AI — image + copy</b></div>
+      <div>Deliverables<b>Social content series</b></div>
+    </div>
+
+    <h3 class="display">Before streaming, there was a shelf.</h3>
+    <p class="brief">A companion series to the 40th-anniversary campaign, built around the year América opened its doors — 1985. Each post pairs an AI-generated "then" scene with a one-line hook, letting a São Paulo audience feel the distance between then and now: video store shelves before streaming, sticker albums before emoji.</p>
+
+    <div class="frame-label">Series</div>
+    <div class="imggrid">
+      <div class="card">
+        <img src="assets/img/t8_streaming.jpg" alt="Streaming, era prateleira de locadora">
+        <div class="card-cap">"Streaming era prateleira de locadora"</div>
+      </div>
+      <div class="card">
+        <img src="assets/img/t8_emoji.jpg" alt="Emoji, era cartela de adesivos">
+        <div class="card-cap">"Emoji era cartela de adesivos"</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CASE 03 — PICKLESS ================= -->
+<section class="case" id="pickless">
+  <div class="wrap">
+    <div class="slate">
+      <div>Client<b>Pickless — Anti-Theft Apparel</b></div>
+      <div>Project<b>Bermuda Anti-Furto</b></div>
+      <div>Year<b>2025</b></div>
+      <div>Tool<b>Generative AI — product &amp; lifestyle imagery</b></div>
+      <div>Deliverables<b>Product stills, lifestyle portraits, poster, film storyboard</b></div>
+    </div>
+
+    <h3 class="display">A hidden pocket, sold through honest fear</h3>
+    <p class="brief">Pickless makes apparel with a concealed, invisible-zip pocket — a second pocket inside the pocket. The campaign leans on a very Brazilian anxiety (phones getting lifted at the show, the game, the festival) and sells the product as the fix. No studio, no samples, no model call sheet — the product shots, the two lifestyle portraits and the stadium poster were all generated with AI.</p>
+
+    <div class="frame-label">Product &amp; lifestyle</div>
+    <div class="imggrid">
+      <div class="card">
+        <img src="assets/img/pickless_seexistisse.jpg" alt="E se existisse uma bermuda anti-furto?">
+        <div class="card-cap">"E se existisse uma bermuda anti-furto?"</div>
+      </div>
+      <div class="card">
+        <img src="assets/img/pickless_zipper.jpg" alt="Hidden zip pocket detail">
+        <div class="card-cap">Hidden-pocket product detail</div>
+      </div>
+      <div class="card">
+        <img src="assets/img/pickless_futebol.jpg" alt="Bermuda anti-furto — football lifestyle">
+        <div class="card-cap">Lifestyle — football</div>
+      </div>
+      <div class="card">
+        <img src="assets/img/pickless_rock.jpg" alt="Bermuda anti-furto — rock lifestyle">
+        <div class="card-cap">Lifestyle — rock show</div>
+      </div>
+      <div class="card">
+        <img src="assets/img/pickless_poster.jpg" alt="Celulares são mais roubados do que o time do Palmeiras — stadium poster">
+        <div class="card-cap">Stadium poster — retail activation</div>
+      </div>
+    </div>
+
+    <div class="frame-label">Storyboard — campaign film, 7 panels</div>
+    <p class="brief" style="font-size:15.5px;">The story the whole campaign is built on: a phone lifted mid-show, in a crowd too busy filming to notice. Drawn frame by frame with AI in a charcoal-pencil style to pitch the film before a single shot was scheduled.</p>
+    <div class="imggrid">
+      <div class="card">
+        <img src="assets/img/storyboard_1.jpg" alt="Storyboard panel 1 — wide establishing shot of the band and crowd">
+        <div class="card-cap">01 — Establishing: the band, the crowd, phones already up</div>
+      </div>
+      <div class="card">
+        <img src="assets/img/storyboard_2.jpg" alt="Storyboard panel 2 — POV shot through a phone screen">
+        <div class="card-cap">02 — POV: everyone filming the same shot</div>
+      </div>
+      <div class="card">
+        <img src="assets/img/storyboard_3.jpg" alt="Storyboard panel 3 — man filming from behind, lost in the moment">
+        <div class="card-cap">03 — Lost in the moment, phone raised</div>
+      </div>
+      <div class="card">
+        <img src="assets/img/storyboard_4.jpg" alt="Storyboard panel 4 — a hand slips into his back pocket">
+        <div class="card-cap">04 — A hand slips into his back pocket</div>
+      </div>
+      <div class="card">
+        <img src="assets/img/storyboard_5.jpg" alt="Storyboard panel 5 — wide shot of the crowd cheering, unaware">
+        <div class="card-cap">05 — The crowd never looks down</div>
+      </div>
+      <div class="card">
+        <img src="assets/img/storyboard_6.jpg" alt="Storyboard panel 6 — man reaches for his back pocket, sensing something wrong">
+        <div class="card-cap">06 — He reaches back — something's wrong</div>
+      </div>
+      <div class="card">
+        <img src="assets/img/storyboard_7.jpg" alt="Storyboard panel 7 — close-up on his alarmed face in the crowd">
+        <div class="card-cap">07 — The moment the show stops mattering</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mee" id="mee">
+  <div class="wrap">
+    <div class="slate">
+      <div>Venture<b>MEE — own product</b></div>
+      <div>Project<b>Digital Twin — beta</b></div>
+      <div>Year<b>2026</b></div>
+      <div>Tool<b>Proprietary elicitation method + LLM</b></div>
+      <div>Status<b>Live beta</b></div>
+    </div>
+
+    <h3 class="display">Beyond campaigns: building the twin, not just the ad</h3>
+
+    <div class="mee-grid">
+      <div>
+        <p class="brief">MEE is the venture I'm building now: a proprietary elicitation method for turning a person's judgment, voice and decision patterns into a Digital Twin — an AI clone that isn't a chatbot with a persona bolted on, but a model of how someone actually thinks. Connect it to specific skills and it becomes something a team can lean on: a way to catch your own blind spots, and a version of you that's reachable by peers, direct reports and leadership even when you're not.</p>
+        <p class="brief">The site below is my own twin, live — first proof that the method works before I put it in front of clients.</p>
+        <span class="badge-live">Live Beta</span><br>
+        <a class="mee-cta" href="https://twin.frankeinstein.com.br/" target="_blank" rel="noopener">Talk to the twin</a>
+      </div>
+
+      <div class="twinmock">
+        <div class="twinmock-head">
+          <div class="twinmock-avatar">FM</div>
+          <div>
+            <b>Fernando Mainardi</b>
+            <span>Digital Twin · MEE</span>
+          </div>
+        </div>
+        <div class="twinmock-body">
+          <div class="twinmock-msg">"Olá, sou o Digital Twin de Fernando Mainardi. Designer estrategista, facilitador e empreendedor. Pergunte sobre design, marca, negócio ou estratégia."</div>
+          <div class="twinmock-chips">
+            <span>O que uma marca deve comunicar?</span>
+            <span>Como lançar um produto?</span>
+            <span>Precificação criativa</span>
+            <span>O que é um Digital Twin?</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tools" id="tools">
+  <div class="wrap">
+    <h2 class="display">Tools in rotation</h2>
+    <div class="toolrow">
+      <div class="toolitem"><span class="mono">Midjourney</span><p>High-quality visual concepting and mood exploration for early-stage art direction.</p></div>
+      <div class="toolitem"><span class="mono">Claude</span><p>Strategic thinking, structuring campaign narratives and client-facing documents.</p></div>
+      <div class="toolitem"><span class="mono">ChatGPT</span><p>Fast ideation and iteration across a wide range of creative tasks.</p></div>
+      <div class="toolitem"><span class="mono">Gemini</span><p>Research and Google-ecosystem-integrated tasks.</p></div>
+      <div class="toolitem"><span class="mono">Lovable</span><p>Rapid prototyping of functional interfaces without writing code from scratch.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>Fefê Mainardi — Creative Director &amp; Brand Strategist</div>
+    <div class="foot-row">
+      <span><b>Frank&amp;Einstein</b> — Founder &amp; Creative Director, since 2012</span>
+      <span>São Paulo, Brasil</span>
+      <span><a href="mailto:fernando@frankeinstein.com.br">fernando@frankeinstein.com.br</a> — <a href="https://www.linkedin.com/in/fernando-mainardi/" target="_blank" rel="noopener">LinkedIn</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
