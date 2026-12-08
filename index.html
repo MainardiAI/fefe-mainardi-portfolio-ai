@@ -383,7 +383,7 @@
   }
   .toolrow{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    grid-template-columns:repeat(4,1fr);
     gap:1px;
     background:var(--line-lt);
     border:1px solid var(--line-lt);
@@ -421,6 +421,14 @@
     padding-top:28px;
   }
   footer b{color:var(--paper);}
+  /* ---------- Chapters ---------- */
+  .chapter{padding:110px 0 28px; background:var(--ink); color:var(--paper);}
+  .chapter-num{font-family:'IBM Plex Mono', monospace; font-size:13px; letter-spacing:0.14em; color:var(--gold); margin-bottom:14px;}
+  .chapter h2{font-size:clamp(44px,7vw,96px); margin:0 0 18px;}
+  .chapter p{font-size:19px; max-width:640px; color:var(--paper-dim); font-style:italic;}
+  .chapter + section, .chapter + .case{border-top:none;}
+  @media (max-width:900px){ .toolrow{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:520px){ .toolrow{grid-template-columns:1fr;} }
 </style>
 </head>
 <body>
@@ -429,13 +437,11 @@
   <div class="wrap">
     <div class="brand">m<span>AI</span>nardi</div>
     <div class="navlinks">
-      <a href="#colombo">Colombo</a>
-      <a href="#t8">1985</a>
-      <a href="#pickless">Pickless</a>
-      <a href="#bolao">Bolão</a>
-      <a href="#toolkit">Toolkit Engine</a>
-      <a href="#mee">MEE</a>
-      <a href="#sobrinho">Sobrinho IA</a>
+      <a href="#ch-mee">MEE</a>
+      <a href="#ch-agents">AI Agents</a>
+      <a href="#ch-creative">Creative AI</a>
+      <a href="#ch-sobrinho">Sobrinho IA</a>
+      <a href="#ch-bolao">Bolão</a>
       <a href="#tools">Tools</a>
     </div>
   </div>
@@ -500,6 +506,97 @@
     </div>
   </div>
 </section>
+
+<div class="chapter" id="ch-mee">
+  <div class="wrap">
+    <div class="chapter-num">01</div>
+    <h2 class="display">MEE — Digital Twins</h2>
+    <p>My own venture: AI clones of how specific people think, decide and speak.</p>
+  </div>
+</div>
+
+<section class="mee" id="mee">
+  <div class="wrap">
+    <div class="slate">
+      <div>Venture<b>MEE — own product</b></div>
+      <div>Project<b>Digital Clones — incubator</b></div>
+      <div>Year<b>2026</b></div>
+      <div>Tool<b>Proprietary elicitation method + LLM</b></div>
+      <div>Status<b>Live beta</b></div>
+    </div>
+
+    <h3 class="display">Beyond campaigns: building the clone, not just the ad</h3>
+
+    <div class="mee-grid">
+      <div>
+        <p class="brief">MEE is the venture I'm building now: a proprietary elicitation method for turning a person's judgment, voice and decision patterns into a Digital Twin — an AI clone that isn't a chatbot with a persona bolted on, but a model of how someone actually thinks. Connect it to specific skills and it becomes something a team can lean on: a way to catch your own blind spots, and a version of you that's reachable by peers, direct reports and leadership even when you're not.</p>
+        <p class="brief">MEE now runs as an incubator of digital clones. The first three are in beta, starting with a senior wine-industry executive who picks your bottle for you. My own twin is live too — the first proof that the method works.</p>
+        <span class="badge-live">Live Beta</span><br>
+        <div style="display:flex;flex-wrap:wrap;gap:12px">
+          <a class="mee-cta" href="https://mee-demo.lovable.app/" target="_blank" rel="noopener">See the MEE clones</a>
+          <a class="mee-cta" href="https://twin.frankeinstein.com.br/" target="_blank" rel="noopener" style="background:transparent;color:var(--ink);border:1px solid var(--ink)">Talk to my twin</a>
+        </div>
+      </div>
+
+      <div class="twinmock">
+        <div class="twinmock-head">
+          <div class="twinmock-avatar">FM</div>
+          <div>
+            <b>Fernando Mainardi</b>
+            <span>Digital Twin · MEE</span>
+          </div>
+        </div>
+        <div class="twinmock-body">
+          <div class="twinmock-msg">"Olá, sou o Digital Twin de Fernando Mainardi. Designer estrategista, facilitador e empreendedor. Pergunte sobre design, marca, negócio ou estratégia."</div>
+          <div class="twinmock-chips">
+            <span>O que uma marca deve comunicar?</span>
+            <span>Como lançar um produto?</span>
+            <span>Precificação criativa</span>
+            <span>O que é um Digital Twin?</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="chapter" id="ch-agents">
+  <div class="wrap">
+    <div class="chapter-num">02</div>
+    <h2 class="display">AI Agents</h2>
+    <p>Teams of specialist AI agents doing work that used to take a whole team, with humans in the loop.</p>
+  </div>
+</div>
+
+<!-- ================= CASE 04 — TOOLKIT ENGINE ================= -->
+<section class="case" id="toolkit">
+  <div class="wrap">
+    <div class="slate">
+      <div>Client<b>Confidential — Beauty, Latin America</b></div>
+      <div>Project<b>Toolkit Engine</b></div>
+      <div>Year<b>2026</b></div>
+      <div>Tool<b>Multi-agent AI system — Claude &amp; Claude API</b></div>
+      <div>Deliverables<b>22-chapter launch toolkits, 3 markets</b></div>
+    </div>
+
+    <h3 class="display">A Thermomix for brand toolkits</h3>
+    <p class="brief">Multi-agent AI system that turns a launch brief into a 22-chapter brand toolkit in under an hour. One orchestrator, specialist agents for strategy, product, creative and visual system, and three quality gates — including an auditor that flags every unsourced claim before anything reaches the client.</p>
+    <p class="brief-note">Client identity withheld. The full case runs the engine on a fictional brand to show the process.</p>
+
+    <div style="display:flex;flex-wrap:wrap;gap:12px">
+      <a class="mee-cta" href="toolkit-engine.html">Read the case</a>
+      <a class="mee-cta" href="motor-de-toolkits.html" style="background:transparent;color:var(--ink);border:1px solid var(--ink)">Versão em português</a>
+    </div>
+  </div>
+</section>
+
+<div class="chapter" id="ch-creative">
+  <div class="wrap">
+    <div class="chapter-num">03</div>
+    <h2 class="display">Creative AI</h2>
+    <p>Real campaigns for real clients: image, video and copy generated and directed with AI.</p>
+  </div>
+</div>
 
 <!-- ================= CASE 01 — AMÉRICA / COLOMBO ================= -->
 <section class="case" id="colombo">
@@ -677,90 +774,13 @@
   </div>
 </section>
 
-<!-- ================= CASE — PICKLESS BOLÃO ================= -->
-<section class="case" id="bolao">
+<div class="chapter" id="ch-sobrinho">
   <div class="wrap">
-    <div class="slate">
-      <div>Client<b>Pickless — Anti-Theft Apparel</b></div>
-      <div>Project<b>Bolão Libertadores — promo platform</b></div>
-      <div>Year<b>2026</b></div>
-      <div>Tool<b>Lovable + generative AI</b></div>
-      <div>Deliverables<b>Live promotional web app</b></div>
-    </div>
-
-    <h3 class="display">Same fans, new game: a prediction pool for the big match</h3>
-    <p class="brief">Pickless sells to people who go to the stadium, so the brand showed up where they already were: a prediction pool for Palmeiras × Fluminense in the Libertadores. Fans call the score of both legs, see the most popular picks and the full board, and meet the brand on the way in. Concept, interface and working platform, all built with AI.</p>
-
-    <a class="mee-cta" href="https://seremos.lovable.app/" target="_blank" rel="noopener">Open the platform</a>
+    <div class="chapter-num">04</div>
+    <h2 class="display">Sobrinho IA</h2>
+    <p>An MEE module that helps people through complex purchases.</p>
   </div>
-</section>
-
-<!-- ================= CASE 04 — TOOLKIT ENGINE ================= -->
-<section class="case" id="toolkit">
-  <div class="wrap">
-    <div class="slate">
-      <div>Client<b>Confidential — Beauty, Latin America</b></div>
-      <div>Project<b>Toolkit Engine</b></div>
-      <div>Year<b>2026</b></div>
-      <div>Tool<b>Multi-agent AI system — Claude &amp; Claude API</b></div>
-      <div>Deliverables<b>22-chapter launch toolkits, 3 markets</b></div>
-    </div>
-
-    <h3 class="display">A Thermomix for brand toolkits</h3>
-    <p class="brief">Multi-agent AI system that turns a launch brief into a 22-chapter brand toolkit in under an hour. One orchestrator, specialist agents for strategy, product, creative and visual system, and three quality gates — including an auditor that flags every unsourced claim before anything reaches the client.</p>
-    <p class="brief-note">Client identity withheld. The full case runs the engine on a fictional brand to show the process.</p>
-
-    <div style="display:flex;flex-wrap:wrap;gap:12px">
-      <a class="mee-cta" href="toolkit-engine.html">Read the case</a>
-      <a class="mee-cta" href="motor-de-toolkits.html" style="background:transparent;color:var(--ink);border:1px solid var(--ink)">Versão em português</a>
-    </div>
-  </div>
-</section>
-
-<section class="mee" id="mee">
-  <div class="wrap">
-    <div class="slate">
-      <div>Venture<b>MEE — own product</b></div>
-      <div>Project<b>Digital Clones — incubator</b></div>
-      <div>Year<b>2026</b></div>
-      <div>Tool<b>Proprietary elicitation method + LLM</b></div>
-      <div>Status<b>Live beta</b></div>
-    </div>
-
-    <h3 class="display">Beyond campaigns: building the clone, not just the ad</h3>
-
-    <div class="mee-grid">
-      <div>
-        <p class="brief">MEE is the venture I'm building now: a proprietary elicitation method for turning a person's judgment, voice and decision patterns into a Digital Twin — an AI clone that isn't a chatbot with a persona bolted on, but a model of how someone actually thinks. Connect it to specific skills and it becomes something a team can lean on: a way to catch your own blind spots, and a version of you that's reachable by peers, direct reports and leadership even when you're not.</p>
-        <p class="brief">MEE now runs as an incubator of digital clones. The first three are in beta, starting with a senior wine-industry executive who picks your bottle for you. My own twin is live too — the first proof that the method works.</p>
-        <span class="badge-live">Live Beta</span><br>
-        <div style="display:flex;flex-wrap:wrap;gap:12px">
-          <a class="mee-cta" href="https://mee-demo.lovable.app/" target="_blank" rel="noopener">See the MEE clones</a>
-          <a class="mee-cta" href="https://twin.frankeinstein.com.br/" target="_blank" rel="noopener" style="background:transparent;color:var(--ink);border:1px solid var(--ink)">Talk to my twin</a>
-        </div>
-      </div>
-
-      <div class="twinmock">
-        <div class="twinmock-head">
-          <div class="twinmock-avatar">FM</div>
-          <div>
-            <b>Fernando Mainardi</b>
-            <span>Digital Twin · MEE</span>
-          </div>
-        </div>
-        <div class="twinmock-body">
-          <div class="twinmock-msg">"Olá, sou o Digital Twin de Fernando Mainardi. Designer estrategista, facilitador e empreendedor. Pergunte sobre design, marca, negócio ou estratégia."</div>
-          <div class="twinmock-chips">
-            <span>O que uma marca deve comunicar?</span>
-            <span>Como lançar um produto?</span>
-            <span>Precificação criativa</span>
-            <span>O que é um Digital Twin?</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+</div>
 
 <!-- ================= SOBRINHO IA ================= -->
 <section class="case" id="sobrinho">
@@ -780,8 +800,35 @@
   </div>
 </section>
 
+<div class="chapter" id="ch-bolao">
+  <div class="wrap">
+    <div class="chapter-num">05</div>
+    <h2 class="display">Bolão</h2>
+    <p>A promotional platform for Pickless, built end-to-end with AI.</p>
+  </div>
+</div>
+
+<!-- ================= CASE — PICKLESS BOLÃO ================= -->
+<section class="case" id="bolao">
+  <div class="wrap">
+    <div class="slate">
+      <div>Client<b>Pickless — Anti-Theft Apparel</b></div>
+      <div>Project<b>Bolão Libertadores — promo platform</b></div>
+      <div>Year<b>2026</b></div>
+      <div>Tool<b>Lovable + generative AI</b></div>
+      <div>Deliverables<b>Live promotional web app</b></div>
+    </div>
+
+    <h3 class="display">Same fans, new game: a prediction pool for the big match</h3>
+    <p class="brief">Pickless sells to people who go to the stadium, so the brand showed up where they already were: a prediction pool for Palmeiras × Fluminense in the Libertadores. Fans call the score of both legs, see the most popular picks and the full board, and meet the brand on the way in. Concept, interface and working platform, all built with AI.</p>
+
+    <a class="mee-cta" href="https://seremos.lovable.app/" target="_blank" rel="noopener">Open the platform</a>
+  </div>
+</section>
+
 <section class="tools" id="tools">
   <div class="wrap">
+    <div class="chapter-num">06</div>
     <h2 class="display">Tools in rotation</h2>
     <div class="toolrow">
       <div class="toolitem"><span class="mono">Midjourney</span><p>High-quality visual concepting and mood exploration for early-stage art direction.</p></div>
