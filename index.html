@@ -429,6 +429,10 @@
   .chapter + section, .chapter + .case{border-top:none;}
   @media (max-width:900px){ .toolrow{grid-template-columns:repeat(2,1fr);} }
   @media (max-width:520px){ .toolrow{grid-template-columns:1fr;} }
+  .subchapter{padding:64px 0 8px; background:var(--paper-hi); border-top:2px solid var(--ink);}
+  .subchapter h3{font-size:clamp(30px,4vw,52px); margin:0 0 10px;}
+  .subchapter p{font-size:17px; max-width:640px; color:var(--ink-soft); font-style:italic;}
+  .subchapter .chapter-num{color:var(--rust);}
 </style>
 </head>
 <body>
@@ -598,6 +602,14 @@
   </div>
 </div>
 
+<div class="subchapter" id="sub-america">
+  <div class="wrap">
+    <div class="chapter-num">03.1</div>
+    <h3 class="display">América Restaurantes</h3>
+    <p>Two campaigns for the São Paulo restaurant chain’s 40th anniversary: the Colombo loyalty promo and the 1985 throwback series.</p>
+  </div>
+</div>
+
 <!-- ================= CASE 01 — AMÉRICA / COLOMBO ================= -->
 <section class="case" id="colombo">
   <div class="wrap">
@@ -700,6 +712,14 @@
     </div>
   </div>
 </section>
+
+<div class="subchapter" id="sub-pickless">
+  <div class="wrap">
+    <div class="chapter-num">03.2</div>
+    <h3 class="display">Pickless</h3>
+    <p>Launch campaign for an anti-theft apparel brand: product, lifestyle, poster and film storyboard.</p>
+  </div>
+</div>
 
 <!-- ================= CASE 03 — PICKLESS ================= -->
 <section class="case" id="pickless">
