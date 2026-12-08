@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motor de TikTok · Case · mAInardi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#121212; --paper:#F4F1EA; --paper2:#EAE5D9; --line:#D3CCBC;
+    --blue:#2442F5; --orange:#FF5A1F; --muted:#5E5A52;
+    --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+  section{padding:96px 0;border-top:1px solid var(--line)}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .eyebrow b{color:var(--blue);font-weight:600}
+  h1{font-family:var(--serif);font-weight:800;font-size:clamp(48px,8vw,112px);line-height:.95;letter-spacing:-.03em}
+  h2{font-family:var(--serif);font-weight:600;font-size:clamp(32px,4.5vw,56px);line-height:1.05;letter-spacing:-.02em;margin:14px 0 24px}
+  h3{font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.2;margin-bottom:8px}
+  p.lead{font-size:21px;line-height:1.5;max-width:760px}
+  em.hl{font-style:normal;background:linear-gradient(transparent 62%,rgba(255,90,31,.35) 62%)}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:10;background:rgba(244,241,234,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+  nav .brand{font-family:var(--serif);font-weight:800;font-size:19px}
+  nav .links a{font-size:14px;color:var(--ink);text-decoration:none;margin-left:24px;opacity:.7}
+  nav .links a:hover{opacity:1}
+
+  /* HERO */
+  .hero{padding:96px 0 72px;border-top:none}
+  .hero h1 span{color:var(--blue)}
+  .hero p.lead{margin-top:32px}
+  .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:64px;padding-top:24px;border-top:2px solid var(--ink)}
+  .meta div{font-size:15px}
+  .meta .eyebrow{display:block;margin-bottom:6px}
+  .conf{display:inline-flex;gap:8px;align-items:center;margin-bottom:28px;padding:6px 12px;border:1px solid var(--ink);border-radius:99px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+  .conf i{width:8px;height:8px;border-radius:50%;background:var(--orange)}
+
+  /* PROBLEM */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+  .stat{border-top:2px solid var(--ink);padding:18px 0 28px}
+  .stat .n{font-family:var(--serif);font-weight:800;font-size:64px;line-height:1;letter-spacing:-.03em}
+  .stat .n small{font-size:24px;font-weight:600}
+  .stat p{color:var(--muted);font-size:15px;margin-top:6px}
+
+  /* DIAGRAM */
+  .diagram{background:var(--ink);color:var(--paper);border-radius:6px;padding:48px;margin-top:40px}
+  .flow{display:grid;grid-template-columns:1fr 40px 1.4fr 40px 1fr;align-items:stretch}
+  .col-title{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9C978C;margin-bottom:14px}
+  .node{border:1px solid #3A3833;border-radius:4px;padding:14px 16px;margin-bottom:10px;background:#1B1B1A}
+  .node b{display:block;font-size:15px;font-weight:600}
+  .node span{font-size:13px;color:#B5B0A5;line-height:1.45;display:block;margin-top:2px}
+  .node.agent{border-left:3px solid var(--blue)}
+  .node.agent .tag{font-family:var(--mono);font-size:10px;color:#8EA0FF;letter-spacing:.08em}
+  .node.gate{border:1px dashed var(--orange);background:transparent}
+  .node.gate b{color:var(--orange)}
+  .node.human{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+  .node.human span{color:var(--muted)}
+  .arrow{display:flex;align-items:center;justify-content:center;color:#6E6A61;font-size:22px}
+  .orch{border:1px solid var(--blue);border-radius:4px;padding:12px 16px;margin-bottom:14px;background:rgba(36,66,245,.12)}
+  .orch b{font-size:15px}.orch span{font-size:13px;color:#C9CFFF;display:block}
+  .loop{margin-top:28px;padding-top:18px;border-top:1px solid #3A3833;font-family:var(--mono);font-size:12px;color:#B5B0A5;display:flex;gap:28px;flex-wrap:wrap}
+  .loop b{color:var(--paper)}
+  .legend{display:flex;gap:22px;margin-top:18px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+  .legend i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:middle;border-radius:2px}
+
+  /* CHAPTERS */
+  .blocks{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:40px}
+  .block{border-top:3px solid var(--ink);padding-top:14px}
+  .block .eyebrow{display:block;margin-bottom:10px}
+  .block ol{list-style:none;counter-reset:c var(--start)}
+  .block li{counter-increment:c;font-size:14px;padding:7px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
+  .block li::before{content:counter(c,decimal-leading-zero);font-family:var(--mono);font-size:11px;color:var(--blue);padding-top:3px}
+
+  /* SIMULATION */
+  .sim{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;margin-top:40px}
+  .screen{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 20px 50px -30px rgba(0,0,0,.35);overflow:hidden}
+  .bar{height:34px;background:var(--paper2);display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid var(--line)}
+  .bar i{width:10px;height:10px;border-radius:50%;background:#CFC8B8}
+  .bar span{font-family:var(--mono);font-size:11px;color:var(--muted);margin-left:10px}
+  .scr{padding:24px}
+  .steps{display:flex;gap:6px;margin-bottom:20px}
+  .steps i{flex:1;height:4px;border-radius:2px;background:var(--line)}
+  .steps i.on{background:var(--blue)}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:11px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+  .field div{border:1px solid var(--line);border-radius:4px;padding:9px 12px;font-size:14px;background:#FCFBF8}
+  .field div.auto{border-color:var(--blue);background:rgba(36,66,245,.05)}
+  .field div.gap{border:1px dashed var(--orange);color:var(--orange);background:rgba(255,90,31,.05)}
+  .pill{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.06em;padding:2px 7px;border-radius:99px;margin-left:6px;vertical-align:1px}
+  .p-auto{background:var(--blue);color:#fff}.p-gap{background:var(--orange);color:#fff}.p-ok{background:var(--ink);color:#fff}
+  .btn{display:inline-block;margin-top:8px;background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:4px;font-size:14px;font-weight:600}
+  .doc h4{font-family:var(--serif);font-size:28px;line-height:1.1;margin:6px 0 14px}
+  .doc p{font-size:14.5px;line-height:1.6;margin-bottom:12px}
+  .mark{padding:1px 4px;border-radius:3px}
+  .m-ok{background:rgba(18,18,18,.08);border-bottom:2px solid var(--ink)}
+  .m-hyp{background:rgba(36,66,245,.1);border-bottom:2px dotted var(--blue)}
+  .m-pend{background:rgba(255,90,31,.12);border-bottom:2px dashed var(--orange)}
+  .note{font-family:var(--mono);font-size:11.5px;line-height:1.5;border-left:3px solid var(--orange);padding:10px 12px;background:#FFF6F1;margin-top:6px}
+  .caption{font-size:14px;color:var(--muted);margin-top:14px}
+
+  /* PRINCIPLES */
+  .principles{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:40px;border-top:2px solid var(--ink)}
+  .pr{padding:32px 32px 32px 0;border-bottom:1px solid var(--line)}
+  .pr:nth-child(even){padding:32px 0 32px 32px;border-left:1px solid var(--line)}
+  .pr .num{font-family:var(--mono);color:var(--orange);font-size:13px}
+  .pr p{color:var(--muted);font-size:15.5px}
+
+  /* RESULTS */
+  .results{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px}
+  .road{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;border-top:2px solid var(--ink)}
+  .road div{padding:18px 18px 0 0;font-size:14.5px}
+  .road .v{font-family:var(--mono);font-size:13px;color:var(--blue);font-weight:600}
+  .road .now .v{color:var(--orange)}
+
+  footer{background:var(--ink);color:var(--paper);padding:56px 0}
+  footer .wrap{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+  footer p{font-size:13.5px;color:#B5B0A5;max-width:620px}
+  footer .brand{font-family:var(--serif);font-weight:800;font-size:22px}
+
+  @media (max-width:900px){
+    .wrap{padding:0 20px} section{padding:64px 0}
+    .meta{grid-template-columns:1fr 1fr}
+    .two,.sim,.results{grid-template-columns:1fr;gap:32px}
+    .flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);height:36px}
+    .diagram{padding:24px}
+    .blocks{grid-template-columns:1fr 1fr}
+    .principles{grid-template-columns:1fr}.pr,.pr:nth-child(even){padding:28px 0;border-left:none}
+    .road{grid-template-columns:1fr 1fr;gap:16px 0}
+    nav .links a:not(:last-child){display:none}
+  }
+
+  /* TIKTOK ENGINE — extras */
+  .phases{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;margin-top:40px}
+  .ph{border-top:3px solid var(--ink);padding-top:14px;font-size:14px}
+  .ph .n{font-family:var(--mono);font-size:11px;color:var(--blue);letter-spacing:.08em}
+  .ph b{display:block;font-family:var(--serif);font-size:19px;line-height:1.15;margin:6px 0 8px}
+  .ph p{color:var(--muted);font-size:13.5px;line-height:1.5}
+  .ph .g{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border:1px dashed var(--orange);color:var(--orange);border-radius:3px}
+  .ph .g.in{border-color:var(--blue);color:var(--blue)}
+  .cycle{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:48px;padding-top:24px;border-top:2px solid var(--ink)}
+  .cycle p{font-size:15.5px;color:var(--muted)}
+  .cycle b{color:var(--ink)}
+  .tl{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:4px}
+  .tl td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top}
+  .tl td:first-child{font-family:var(--mono);font-size:11.5px;color:var(--blue);white-space:nowrap;width:70px}
+  .tl td:nth-child(2){font-family:var(--mono);font-size:10.5px;color:var(--muted);text-transform:uppercase;width:84px}
+  .card-k{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;display:block;margin-top:12px}
+  .xrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .xrow span{font-size:13px;padding:5px 9px;border-radius:4px;border:1px solid var(--line);background:#FCFBF8}
+  .xrow span.f{border-color:var(--blue);background:rgba(36,66,245,.06)}
+  .xrow span.a{border-color:var(--ink);background:rgba(18,18,18,.05)}
+  .xrow span.d{border-color:var(--orange);background:rgba(255,90,31,.07)}
+  @media (max-width:900px){
+    .phases{grid-template-columns:1fr 1fr}
+    .cycle{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="/" style="color:inherit;text-decoration:none">m<span style="color:var(--blue)">AI</span>nardi</a>
+  <div class="links"><a href="#maquina">O motor</a><a href="#ciclo">O ciclo</a><a href="#simulacao">Simulação</a><a href="#principios">Princípios</a><a href="tiktok-engine.html" style="opacity:1;font-weight:600;border:1px solid var(--ink);padding:3px 9px;border-radius:99px">EN</a></div>
+</div></nav>
+
+<!-- HERO -->
+<header class="hero"><div class="wrap">
+  <div class="conf"><i></i>Cliente confidencial · Rede de restaurantes · São Paulo</div>
+  <h1>Uma redação de TikTok<br>para um <span>restaurante.</span></h1>
+  <p class="lead">Uma marca de restaurante com décadas de história, fila no fim de semana e nenhuma voz no TikTok. Desenhei um time de agentes de IA que cuida de tudo o que vem antes e depois da câmera: <em class="hl">radar de sinais, pauta, roteiro, storyboard, plano de gravação, comentários e leitura de resultado</em>, em ciclos de duas semanas e com o cliente aprovando cada passo.</p>
+  <div class="meta">
+    <div><span class="eyebrow">Papel</span>Estratégia de conteúdo, arquitetura do sistema, direção criativa</div>
+    <div><span class="eyebrow">Escopo</span>Piloto de 90 dias de TikTok orgânico, com Spark Ads</div>
+    <div><span class="eyebrow">Stack</span>Claude (projeto com agentes), Apify, TikTok Studio, Magnific</div>
+    <div><span class="eyebrow">Ano</span>2026</div>
+  </div>
+</div></header>
+
+<!-- PROBLEMA -->
+<section><div class="wrap two">
+  <div>
+    <span class="eyebrow"><b>01</b> · O problema</span>
+    <h2>Quem paga a conta não é quem escolhe o restaurante.</h2>
+    <p>O cliente fiel da casa tem entre 35 e 65 anos. Mas a decisão de onde almoçar no domingo, ou o que pedir no delivery, passa cada vez mais pelos filhos, e os filhos descobrem restaurante no TikTok.</p>
+    <p style="margin-top:16px">Entrar ali exige volume, velocidade e uma voz que pareça gente, não anúncio. Uma equipe de restaurante não tem tempo para isso, e uma agência tradicional não tem ritmo.</p>
+  </div>
+  <div>
+    <div class="stat"><div class="n">2</div><p>gerações na mesma mesa: uma é fiel à marca, a outra decide onde a mesa vai ser</p></div>
+    <div class="stat"><div class="n">0</div><p>vídeos no ponto de partida. A conta nasceu junto com o projeto</p></div>
+    <div class="stat"><div class="n">48<small>h</small></div><p>é o tempo de vida útil de uma trend. Um processo de aprovação comum perde a janela</p></div>
+  </div>
+</div></section>
+
+<!-- MÁQUINA -->
+<section id="maquina"><div class="wrap">
+  <span class="eyebrow"><b>02</b> · O motor</span>
+  <h2>Um orquestrador, seis agentes e o cliente em todos os portões.</h2>
+  <p class="lead">Montei o trabalho como uma redação: cada agente tem uma função, lê só os documentos de que precisa e entrega no formato que a próxima etapa espera. O orquestrador sabe em que fase cada ciclo está e não deixa ninguém pular aprovação.</p>
+
+  <div class="diagram">
+    <div class="flow">
+      <!-- SINAIS -->
+      <div>
+        <div class="col-title">Entrada · Sinais</div>
+        <div class="node"><b>Briefing do ciclo</b><span>Objetivo, foco, datas do calendário e o que o último ciclo ensinou</span></div>
+        <div class="node agent"><div class="tag">AGENTE</div><b>Radar</b><span>6 camadas: TikTok, gastronomia global, busca em SP, cultura BR, concorrentes e a própria casa</span></div>
+        <div class="node"><b>Registro</b><span>O que já foi ao ar, o que performou e o que o público pediu nos comentários</span></div>
+      </div>
+      <div class="arrow">→</div>
+      <!-- CRIAÇÃO -->
+      <div>
+        <div class="col-title">Criação · Do sinal ao set</div>
+        <div class="orch"><b>Orquestrador do ciclo</b><span>Diz em que fase cada ciclo está, roda a próxima e para em cada portão</span></div>
+        <div class="node agent"><div class="tag">AGENTE · FASES 3–4</div><b>Roteirista</b><span>Cartões de pauta, sinopse para o cliente, roteiro técnico com hooks alternativos</span></div>
+        <div class="node gate"><b>Portões do cliente</b><span>Valida as pautas, aprova a sinopse. Depois dela, só ajuste pontual</span></div>
+        <div class="node agent"><div class="tag">AGENTE · FASE 5</div><b>Storyboard</b><span>Quadros 9:16 em linguagem de storyboard de cinema, com timecode e direção de set</span></div>
+        <div class="node agent"><div class="tag">AGENTE · FASE 5</div><b>Produtor</b><span>Plano de gravação em lote: uma sessão por semana, agrupada por locação e prato</span></div>
+      </div>
+      <div class="arrow">→</div>
+      <!-- AR -->
+      <div>
+        <div class="col-title">No ar · Leitura</div>
+        <div class="node human"><b>Gravação e edição</b><span>Gente de verdade no set. O cliente aprova o corte final</span></div>
+        <div class="node agent"><div class="tag">AGENTE</div><b>Community</b><span>Responde na voz da marca, transforma comentário em pauta e escala o que é crise</span></div>
+        <div class="node agent"><div class="tag">AGENTE</div><b>Monitor</b><span>Lê o export do TikTok Studio, compara com a mediana e decide o que vira Spark Ad</span></div>
+        <div class="node gate"><b>Regra de dado</b><span>Sem export, não há análise. Nada de número inventado</span></div>
+      </div>
+    </div>
+    <div class="loop"><span><b>Entrada:</b> briefing + sinais</span><span><b>Saída:</b> 6 vídeos por ciclo</span><span><b>Ciclo:</b> leitura → briefing do próximo → …</span></div>
+  </div>
+  <div class="legend"><span><i style="background:var(--blue)"></i>Agente de IA</span><span><i style="border:1px dashed var(--orange)"></i>Portão ou regra</span><span><i style="background:var(--ink)"></i>Etapa do sistema</span><span><i style="background:var(--paper);border:1px solid var(--ink)"></i>Trabalho humano</span></div>
+</div></section>
+
+<!-- CICLO -->
+<section id="ciclo"><div class="wrap">
+  <span class="eyebrow"><b>03</b> · O ciclo</span>
+  <h2>Sete fases, quinze dias no ar.</h2>
+  <p class="lead">Cada ciclo publica seis vídeos: quatro planejados e dois de fast track, para pegar o que está quente naquela semana. A preparação de um ciclo leva três semanas e corre em paralelo com o ciclo que está no ar.</p>
+  <div class="phases">
+    <div class="ph"><span class="n">01</span><b>Briefing</b><p>Foco do ciclo, datas e o aprendizado da última leitura</p><span class="g">Cliente fecha</span></div>
+    <div class="ph"><span class="n">02</span><b>Radar</b><p>Sinais reais nas 6 camadas, cruzados com o que a casa tem direito de dizer</p></div>
+    <div class="ph"><span class="n">03</span><b>Pautas</b><p>8 a 10 cartões, ramificados e aprimorados, viram uma shortlist</p><span class="g">Cliente valida 4</span></div>
+    <div class="ph"><span class="n">04</span><b>Sinopse e roteiro</b><p>A ideia numa tela para o cliente, depois o roteiro técnico</p><span class="g">Cliente aprova</span></div>
+    <div class="ph"><span class="n">05</span><b>Storyboard e PPM</b><p>Quadros por vídeo e plano de gravação do lote inteiro</p><span class="g in">Revisão interna</span></div>
+    <div class="ph"><span class="n">06</span><b>Gravação e edição</b><p>Uma sessão de cerca de 2h, notas de revisão por timecode</p><span class="g">Cliente aprova o corte</span></div>
+    <div class="ph"><span class="n">07</span><b>Publicação e leitura</b><p>Comentários, relatório, Spark Ads e o briefing do próximo ciclo</p></div>
+  </div>
+  <div class="cycle">
+    <p><b>Fast track.</b> Toda semana o radar roda num modo curto, só com TikTok, cultura brasileira e o que acontece dentro da casa. Se uma pauta quente passa nas regras, pauta, sinopse e roteiro saem juntos para uma aprovação em 24 horas. Sem resposta no prazo, entra o vídeo-reserva já aprovado.</p>
+    <p><b>Três meses, três apostas.</b> Mês 1, encontrar a voz. Mês 2, dobrar a aposta no que funcionou. Mês 3, ampliar com creators convidados e Spark Ads nos vídeos que provaram valor no orgânico.</p>
+  </div>
+</div></section>
+
+<!-- SIMULAÇÃO -->
+<section id="simulacao"><div class="wrap">
+  <span class="eyebrow"><b>04</b> · Simulação</span>
+  <h2>O motor rodando com um restaurante inventado.</h2>
+  <p class="lead">O trabalho real é confidencial. Para mostrar o processo, rodei o motor com uma casa fictícia, o <strong>Brasão</strong>, uma hamburgueria tradicional famosa pelo anel de cebola. As telas abaixo saíram dessa simulação.</p>
+
+  <div class="sim">
+    <div class="screen">
+      <div class="bar"><i></i><i></i><i></i><span>ciclo 04 / fase 3 · pautas / cartão #3</span></div>
+      <div class="scr">
+        <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+        <div class="field"><label>Título (como o POV falaria)</label><div class="auto">"Ninguém come o anel de cebola em silêncio" <span class="pill p-auto">MOTOR</span></div></div>
+        <span class="card-k">Cruzamento</span>
+        <div class="xrow"><span class="f">Forma: ASMR de mordida, som em loop</span><span class="a">Assunto: crocância como prova de fritura fresca</span><span class="d">Direito da casa: a receita é a mesma desde a inauguração</span></div>
+        <div class="field" style="margin-top:14px"><label>Sinal de origem</label><div>Vídeos de mordida com som cru acima da mediana na busca de SP, últimos 7 dias</div></div>
+        <div class="field"><label>Palavra-chave de busca</label><div>anel de cebola sp</div></div>
+        <div class="field"><label>Unidade e horário de gravação</label><div class="gap">Não confirmado pelo cliente <span class="pill p-gap">CONFIRMAR</span></div></div>
+        <span class="btn">Enviar shortlist ao cliente →</span>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="bar"><i></i><i></i><i></i><span>ciclo 04 / fase 4b · roteiro técnico #3</span></div>
+      <div class="scr doc">
+        <span class="eyebrow">Roteiro técnico · 14s · loop</span>
+        <h4>"Ninguém come o anel de cebola em silêncio."</h4>
+        <table class="tl">
+          <tr><td>00:00</td><td>Detalhe</td><td>A mão pega o anel da cesta. Corte seco no som. <span class="mark m-ok">Hook A</span></td></tr>
+          <tr><td>00:02</td><td>POV</td><td>Primeira mordida perto do microfone. Nenhuma música, só o crack.</td></tr>
+          <tr><td>00:06</td><td>Close</td><td>Texto na tela: <span class="mark m-hyp">"a receita é a mesma desde o primeiro dia"</span></td></tr>
+          <tr><td>00:10</td><td>Médio</td><td>O chef, convidado, entra no quadro com uma cesta nova.</td></tr>
+          <tr><td>00:13</td><td>Detalhe</td><td>Mão volta à cesta. Loop para 00:00.</td></tr>
+        </table>
+        <div class="note">⚠ CONFIRMAR · "Desde o primeiro dia" depende de validação do cliente antes da gravação.</div>
+      </div>
+    </div>
+  </div>
+  <div class="legend" style="margin-top:20px">
+    <span><i style="background:rgba(18,18,18,.15);border-bottom:2px solid var(--ink)"></i>Escolha aprovada</span>
+    <span><i style="background:rgba(36,66,245,.15);border-bottom:2px dotted var(--blue)"></i>Hipótese do motor</span>
+    <span><i style="background:rgba(255,90,31,.2);border-bottom:2px dashed var(--orange)"></i>Pendente de confirmação</span>
+  </div>
+  <p class="caption">Restaurante, pratos e dados da simulação são fictícios.</p>
+</div></section>
+
+<!-- PRINCÍPIOS -->
+<section id="principios"><div class="wrap">
+  <span class="eyebrow"><b>05</b> · Decisões de design</span>
+  <h2>A IA cuida do ritmo. As pessoas cuidam da verdade.</h2>
+  <div class="principles">
+    <div class="pr"><span class="num">01</span><h3>Quem fala importa mais que o formato</h3><p>Todo vídeo é um ponto de vista em primeira pessoa, sem rosto, com a mesma voz. A marca não fica refém de um creator, e o chef entra como convidado, não como apresentador.</p></div>
+    <div class="pr"><span class="num">02</span><h3>Busca antes de hashtag</h3><p>A descoberta de restaurante no TikTok vem cada vez mais da busca. Toda pauta nasce com uma palavra-chave, e o radar mede o que São Paulo está procurando, não só o que está viralizando.</p></div>
+    <div class="pr"><span class="num">03</span><h3>Aprovar cedo, mudar pouco</h3><p>O cliente decide nas etapas baratas: pauta e sinopse. Depois da sinopse aprovada, só ajuste pontual. É o que permite manter seis vídeos a cada quinze dias sem retrabalho.</p></div>
+    <div class="pr"><span class="num">04</span><h3>Nunca inventar dado</h3><p>Sem export, o monitor não analisa. Nas quatro primeiras semanas os números são linha de base, não meta. Todo fato sobre a casa que não está confirmado sai marcado no roteiro.</p></div>
+    <div class="pr"><span class="num">05</span><h3>Velocidade com rede de proteção</h3><p>O fast track tem regras próprias e aprovação em 24 horas. Se o cliente não responde, entra um vídeo-reserva já aprovado. A janela da trend não fica esperando reunião.</p></div>
+    <div class="pr"><span class="num">06</span><h3>Pago só depois de provar no orgânico</h3><p>Spark Ads impulsiona vídeos que já performaram acima da mediana, com critério escrito para escalar ou matar. Verba de mídia não salva vídeo fraco.</p></div>
+  </div>
+</div></section>
+
+<!-- RESULTADO -->
+<section id="resultado"><div class="wrap">
+  <span class="eyebrow"><b>06</b> · O que muda</span>
+  <h2>Um restaurante com o ritmo de uma redação.</h2>
+  <div class="results">
+    <div class="stat"><div class="n">7</div><p>agentes especializados, do radar à leitura de resultado, num único projeto</p></div>
+    <div class="stat"><div class="n">6</div><p>vídeos por ciclo de quinze dias: quatro planejados e dois de fast track</p></div>
+    <div class="stat"><div class="n">24<small>h</small></div><p>da trend identificada ao roteiro pronto para aprovação</p></div>
+  </div>
+  <p class="lead" style="margin-top:32px">A IA não grava nem aparece no vídeo. Ela tira do caminho tudo o que atrasava: pesquisa, papelada, planejamento e leitura. Sobra tempo para o que só gente faz bem, que é ter a ideia certa e gravar com verdade.</p>
+  <div class="road">
+    <div><span class="v">MÊS 1</span><br>Encontrar a voz</div>
+    <div><span class="v">MÊS 2</span><br>Dobrar a aposta no que funcionou</div>
+    <div><span class="v">MÊS 3</span><br>Ampliar com creators e Spark Ads</div>
+    <div class="now"><span class="v">DEPOIS</span><br>Mesmo motor, outros canais da marca</div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="brand">Fernando Mainardi</div>
+  <p>Case apresentado sem identificação do cliente. Nomes, pratos, dados e identidade visual originais foram omitidos. Telas e conteúdos de exemplo usam um restaurante fictício.</p>
+</div></footer>
+
+</body>
+</html>
