@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motor de Toolkits · Case · Frank&amp;Einstein</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#121212; --paper:#F4F1EA; --paper2:#EAE5D9; --line:#D3CCBC;
+    --blue:#2442F5; --orange:#FF5A1F; --muted:#5E5A52;
+    --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+  section{padding:96px 0;border-top:1px solid var(--line)}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .eyebrow b{color:var(--blue);font-weight:600}
+  h1{font-family:var(--serif);font-weight:800;font-size:clamp(48px,8vw,112px);line-height:.95;letter-spacing:-.03em}
+  h2{font-family:var(--serif);font-weight:600;font-size:clamp(32px,4.5vw,56px);line-height:1.05;letter-spacing:-.02em;margin:14px 0 24px}
+  h3{font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.2;margin-bottom:8px}
+  p.lead{font-size:21px;line-height:1.5;max-width:760px}
+  em.hl{font-style:normal;background:linear-gradient(transparent 62%,rgba(255,90,31,.35) 62%)}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:10;background:rgba(244,241,234,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+  nav .brand{font-family:var(--serif);font-weight:800;font-size:19px}
+  nav .links a{font-size:14px;color:var(--ink);text-decoration:none;margin-left:24px;opacity:.7}
+  nav .links a:hover{opacity:1}
+
+  /* HERO */
+  .hero{padding:96px 0 72px;border-top:none}
+  .hero h1 span{color:var(--blue)}
+  .hero p.lead{margin-top:32px}
+  .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:64px;padding-top:24px;border-top:2px solid var(--ink)}
+  .meta div{font-size:15px}
+  .meta .eyebrow{display:block;margin-bottom:6px}
+  .conf{display:inline-flex;gap:8px;align-items:center;margin-bottom:28px;padding:6px 12px;border:1px solid var(--ink);border-radius:99px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+  .conf i{width:8px;height:8px;border-radius:50%;background:var(--orange)}
+
+  /* PROBLEM */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+  .stat{border-top:2px solid var(--ink);padding:18px 0 28px}
+  .stat .n{font-family:var(--serif);font-weight:800;font-size:64px;line-height:1;letter-spacing:-.03em}
+  .stat .n small{font-size:24px;font-weight:600}
+  .stat p{color:var(--muted);font-size:15px;margin-top:6px}
+
+  /* DIAGRAM */
+  .diagram{background:var(--ink);color:var(--paper);border-radius:6px;padding:48px;margin-top:40px}
+  .flow{display:grid;grid-template-columns:1fr 40px 1.4fr 40px 1fr;align-items:stretch}
+  .col-title{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9C978C;margin-bottom:14px}
+  .node{border:1px solid #3A3833;border-radius:4px;padding:14px 16px;margin-bottom:10px;background:#1B1B1A}
+  .node b{display:block;font-size:15px;font-weight:600}
+  .node span{font-size:13px;color:#B5B0A5;line-height:1.45;display:block;margin-top:2px}
+  .node.agent{border-left:3px solid var(--blue)}
+  .node.agent .tag{font-family:var(--mono);font-size:10px;color:#8EA0FF;letter-spacing:.08em}
+  .node.gate{border:1px dashed var(--orange);background:transparent}
+  .node.gate b{color:var(--orange)}
+  .node.human{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+  .node.human span{color:var(--muted)}
+  .arrow{display:flex;align-items:center;justify-content:center;color:#6E6A61;font-size:22px}
+  .orch{border:1px solid var(--blue);border-radius:4px;padding:12px 16px;margin-bottom:14px;background:rgba(36,66,245,.12)}
+  .orch b{font-size:15px}.orch span{font-size:13px;color:#C9CFFF;display:block}
+  .loop{margin-top:28px;padding-top:18px;border-top:1px solid #3A3833;font-family:var(--mono);font-size:12px;color:#B5B0A5;display:flex;gap:28px;flex-wrap:wrap}
+  .loop b{color:var(--paper)}
+  .legend{display:flex;gap:22px;margin-top:18px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+  .legend i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:middle;border-radius:2px}
+
+  /* CHAPTERS */
+  .blocks{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:40px}
+  .block{border-top:3px solid var(--ink);padding-top:14px}
+  .block .eyebrow{display:block;margin-bottom:10px}
+  .block ol{list-style:none;counter-reset:c var(--start)}
+  .block li{counter-increment:c;font-size:14px;padding:7px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
+  .block li::before{content:counter(c,decimal-leading-zero);font-family:var(--mono);font-size:11px;color:var(--blue);padding-top:3px}
+
+  /* SIMULATION */
+  .sim{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;margin-top:40px}
+  .screen{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 20px 50px -30px rgba(0,0,0,.35);overflow:hidden}
+  .bar{height:34px;background:var(--paper2);display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid var(--line)}
+  .bar i{width:10px;height:10px;border-radius:50%;background:#CFC8B8}
+  .bar span{font-family:var(--mono);font-size:11px;color:var(--muted);margin-left:10px}
+  .scr{padding:24px}
+  .steps{display:flex;gap:6px;margin-bottom:20px}
+  .steps i{flex:1;height:4px;border-radius:2px;background:var(--line)}
+  .steps i.on{background:var(--blue)}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:11px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+  .field div{border:1px solid var(--line);border-radius:4px;padding:9px 12px;font-size:14px;background:#FCFBF8}
+  .field div.auto{border-color:var(--blue);background:rgba(36,66,245,.05)}
+  .field div.gap{border:1px dashed var(--orange);color:var(--orange);background:rgba(255,90,31,.05)}
+  .pill{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.06em;padding:2px 7px;border-radius:99px;margin-left:6px;vertical-align:1px}
+  .p-auto{background:var(--blue);color:#fff}.p-gap{background:var(--orange);color:#fff}.p-ok{background:var(--ink);color:#fff}
+  .btn{display:inline-block;margin-top:8px;background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:4px;font-size:14px;font-weight:600}
+  .doc h4{font-family:var(--serif);font-size:28px;line-height:1.1;margin:6px 0 14px}
+  .doc p{font-size:14.5px;line-height:1.6;margin-bottom:12px}
+  .mark{padding:1px 4px;border-radius:3px}
+  .m-ok{background:rgba(18,18,18,.08);border-bottom:2px solid var(--ink)}
+  .m-hyp{background:rgba(36,66,245,.1);border-bottom:2px dotted var(--blue)}
+  .m-pend{background:rgba(255,90,31,.12);border-bottom:2px dashed var(--orange)}
+  .note{font-family:var(--mono);font-size:11.5px;line-height:1.5;border-left:3px solid var(--orange);padding:10px 12px;background:#FFF6F1;margin-top:6px}
+  .caption{font-size:14px;color:var(--muted);margin-top:14px}
+
+  /* PRINCIPLES */
+  .principles{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:40px;border-top:2px solid var(--ink)}
+  .pr{padding:32px 32px 32px 0;border-bottom:1px solid var(--line)}
+  .pr:nth-child(even){padding:32px 0 32px 32px;border-left:1px solid var(--line)}
+  .pr .num{font-family:var(--mono);color:var(--orange);font-size:13px}
+  .pr p{color:var(--muted);font-size:15.5px}
+
+  /* RESULTS */
+  .results{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px}
+  .road{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;border-top:2px solid var(--ink)}
+  .road div{padding:18px 18px 0 0;font-size:14.5px}
+  .road .v{font-family:var(--mono);font-size:13px;color:var(--blue);font-weight:600}
+  .road .now .v{color:var(--orange)}
+
+  footer{background:var(--ink);color:var(--paper);padding:56px 0}
+  footer .wrap{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+  footer p{font-size:13.5px;color:#B5B0A5;max-width:620px}
+  footer .brand{font-family:var(--serif);font-weight:800;font-size:22px}
+
+  @media (max-width:900px){
+    .wrap{padding:0 20px} section{padding:64px 0}
+    .meta{grid-template-columns:1fr 1fr}
+    .two,.sim,.results{grid-template-columns:1fr;gap:32px}
+    .flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);height:36px}
+    .diagram{padding:24px}
+    .blocks{grid-template-columns:1fr 1fr}
+    .principles{grid-template-columns:1fr}.pr,.pr:nth-child(even){padding:28px 0;border-left:none}
+    .road{grid-template-columns:1fr 1fr;gap:16px 0}
+    nav .links a:not(:last-child){display:none}
+  }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="/" style="color:inherit;text-decoration:none">Frank&amp;Einstein</a>
+  <div class="links"><a href="#maquina">A máquina</a><a href="#simulacao">Simulação</a><a href="#principios">Princípios</a><a href="#resultado">Resultado</a><a href="toolkit-engine.html" style="opacity:1;font-weight:600;border:1px solid var(--ink);padding:3px 9px;border-radius:99px">EN</a></div>
+</div></nav>
+
+<!-- HERO -->
+<header class="hero"><div class="wrap">
+  <div class="conf"><i></i>Cliente confidencial · Beleza · América Latina</div>
+  <h1>Uma Thermomix<br>de <span>toolkits.</span></h1>
+  <p class="lead">Ingredientes entram, receita sai. Desenhei e orquestrei um sistema de agentes de IA que transforma um briefing de lançamento num toolkit estratégico de 22 capítulos, da oportunidade de negócio à matriz visual, <em class="hl">em menos de uma hora</em>, pronto para a revisão humana.</p>
+  <div class="meta">
+    <div><span class="eyebrow">Papel</span>Arquitetura do sistema, orquestração dos agentes, direção estratégica</div>
+    <div><span class="eyebrow">Escopo</span>Toolkits de lançamento para várias linhas de produto, em 3 mercados</div>
+    <div><span class="eyebrow">Stack</span>Claude e Claude API, React, extração de PDF, Gamma, python-pptx</div>
+    <div><span class="eyebrow">Ano</span>2026</div>
+  </div>
+</div></header>
+
+<!-- PROBLEMA -->
+<section><div class="wrap two">
+  <div>
+    <span class="eyebrow"><b>01</b> · O problema</span>
+    <h2>Todo lançamento pedia um toolkit. Cada toolkit começava do zero.</h2>
+    <p>Um toolkit de lançamento é o documento que alinha marca, agência e produção: contexto, consumidora, insight, posicionamento, plataforma criativa e a matriz visual que gera todas as peças depois.</p>
+    <p style="margin-top:16px">Feito à mão, levava semanas, dependia de quem estava no time e chegava ao cliente com dado confirmado e suposição misturados no mesmo parágrafo.</p>
+  </div>
+  <div>
+    <div class="stat"><div class="n">22</div><p>capítulos obrigatórios por toolkit, de Contexto Estratégico a Direcionais de Conteúdo</p></div>
+    <div class="stat"><div class="n">~200<small>h</small></div><p>de trabalho manual por toolkit, na estimativa do próprio time</p></div>
+    <div class="stat"><div class="n">∞</div><p>linhas, ocasiões e mercados. Cada uma precisa de um toolkit único, com a mesma alma de marca</p></div>
+  </div>
+</div></section>
+
+<!-- MÁQUINA -->
+<section id="maquina"><div class="wrap">
+  <span class="eyebrow"><b>02</b> · A máquina</span>
+  <h2>Um orquestrador, agentes especialistas e três portões.</h2>
+  <p class="lead">Em vez de um prompt gigante, dividi o trabalho como numa agência: cada agente cuida de um bloco de capítulos, recebe só o contexto de que precisa e passa por portões de qualidade antes de seguir.</p>
+
+  <div class="diagram">
+    <div class="flow">
+      <!-- ENTRADA -->
+      <div>
+        <div class="col-title">Fase 1 · Entrada</div>
+        <div class="node"><b>Formulário guiado</b><span>8 seções, cerca de 50 campos: identificação, objetivos, produto, públicos, mandatórios, escopo</span></div>
+        <div class="node agent"><div class="tag">AGENTE</div><b>Extrator de briefing</b><span>Lê o PDF do kickoff, pré-preenche os campos e aponta as lacunas</span></div>
+        <div class="node gate"><b>Portão 1 · Completude</b><span>Sem os campos críticos, o motor não liga</span></div>
+      </div>
+      <div class="arrow">→</div>
+      <!-- GERAÇÃO -->
+      <div>
+        <div class="col-title">Fase 2 · Geração</div>
+        <div class="orch"><b>Orquestrador</b><span>Monta o contexto de cada agente, controla a ordem e passa adiante o que já foi decidido</span></div>
+        <div class="node agent"><div class="tag">AGENTE · CAP 01–08</div><b>Estratégia</b><span>Contexto, oportunidade, objetivos, consumidor, tensões, insight, proposta de valor</span></div>
+        <div class="node agent"><div class="tag">AGENTE · CAP 09–14</div><b>Produto &amp; lançamento</b><span>Ativos, portfólio, arquitetura, contexto do lançamento, tensão da consumidora</span></div>
+        <div class="node agent"><div class="tag">AGENTE · CAP 15–19</div><b>Marca &amp; criação</b><span>Posicionamento, plataforma criativa, linhas, manifestos, key visuals</span></div>
+        <div class="node agent"><div class="tag">AGENTE · CAP 20–22</div><b>Matriz verbal &amp; visual</b><span>Elementos fixos e flexíveis, expressões humanizada, de produto e motion</span></div>
+        <div class="node gate"><b>Portão 2 · Qualidade</b><span>Auditor separa dado confirmado de hipótese e marca todo claim sem fonte</span></div>
+      </div>
+      <div class="arrow">→</div>
+      <!-- SAÍDA -->
+      <div>
+        <div class="col-title">Fase 3 · Saída</div>
+        <div class="node gate"><b>Portão 3 · Viabilidade</b><span>Bate a matriz com o escopo contratado: fotos, vídeos, KVs, canais</span></div>
+        <div class="node"><b>Onda 1 · Cap 01–15</b><span>Estratégia vai primeiro para aprovação</span></div>
+        <div class="node"><b>Onda 2 · Cap 16–22</b><span>Criação só depois da estratégia aprovada</span></div>
+        <div class="node"><b>Render</b><span>Slides via tema salvo no Gamma, ou .pptx executivo</span></div>
+        <div class="node human"><b>Revisão humana</b><span>Estrategista e cliente validam e o motor gera a v0.1</span></div>
+      </div>
+    </div>
+    <div class="loop"><span><b>Entrada:</b> briefing + PDF</span><span><b>Saída:</b> toolkit v0.0 · 22 capítulos</span><span><b>Ciclo:</b> v0.0 → feedback → v0.1 → …</span></div>
+  </div>
+  <div class="legend"><span><i style="background:var(--blue)"></i>Agente de IA</span><span><i style="border:1px dashed var(--orange)"></i>Portão de qualidade</span><span><i style="background:var(--ink)"></i>Etapa do sistema</span><span><i style="background:var(--paper);border:1px solid var(--ink)"></i>Decisão humana</span></div>
+</div></section>
+
+<!-- CAPÍTULOS -->
+<section><div class="wrap">
+  <span class="eyebrow"><b>03</b> · A receita</span>
+  <h2>Estrutura fixa, conteúdo único.</h2>
+  <p class="lead">Os 22 capítulos são sempre os mesmos. O que muda é o que entra neles: cada linha, data e mercado gera um toolkit diferente, sem perder a coerência de marca.</p>
+  <div class="blocks">
+    <div class="block"><span class="eyebrow">Estratégia</span><ol style="--start:0"><li>Contexto Estratégico</li><li>Oportunidade de Negócio</li><li>Objetivos de Negócio</li><li>Comunicação &amp; Tendências</li><li>O Consumidor</li><li>Tensões Culturais</li><li>Insight Central</li><li>Proposta de Valor</li></ol></div>
+    <div class="block"><span class="eyebrow">Produto</span><ol style="--start:8"><li>Tecnologia de Ativos</li><li>Portfólio de Produtos</li><li>Arquitetura de Portfólio</li></ol></div>
+    <div class="block"><span class="eyebrow">Lançamento</span><ol style="--start:11"><li>Estratégia do Lançamento</li><li>A Tensão da Consumidora</li><li>Oportunidades de Posicionamento</li></ol></div>
+    <div class="block"><span class="eyebrow">Marca &amp; criação</span><ol style="--start:14"><li>Posicionamento &amp; Personalidade</li><li>Plataforma Criativa</li><li>Linhas Criativas</li><li>Manifestos</li><li>Key Visuals</li></ol></div>
+    <div class="block"><span class="eyebrow">Matriz</span><ol style="--start:19"><li>Elementos Verbais</li><li>Elementos Visuais</li><li>Direcionais de Conteúdo</li></ol></div>
+  </div>
+</div></section>
+
+<!-- SIMULAÇÃO -->
+<section id="simulacao"><div class="wrap">
+  <span class="eyebrow"><b>04</b> · Simulação</span>
+  <h2>O motor rodando com uma marca inventada.</h2>
+  <p class="lead">O trabalho real é confidencial. Para mostrar o processo, alimentei o motor com uma marca fictícia, a <strong>Orvalha</strong>, e o lançamento de um sérum facial. Telas e textos abaixo saíram dessa simulação.</p>
+
+  <div class="sim">
+    <div class="screen">
+      <div class="bar"><i></i><i></i><i></i><span>motor / novo toolkit / 3 de 8</span></div>
+      <div class="scr">
+        <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="field"><label>Marca · Linha</label><div class="auto">Orvalha · Névoa Sérum Hidratante <span class="pill p-auto">DO PDF</span></div></div>
+        <div class="field"><label>Produto hero</label><div class="auto">Sérum facial 30 ml com extrato de flor de mandacaru <span class="pill p-auto">DO PDF</span></div></div>
+        <div class="field"><label>Público prioritário</label><div>Mulheres 28–40, rotina de cuidado curta, urbana</div></div>
+        <div class="field"><label>Claims aprovados</label><div class="gap">Nenhum claim aprovado no briefing <span class="pill p-gap">LACUNA</span></div></div>
+        <div class="field"><label>Mandatórios</label><div>Assinatura da marca, selo vegano, tom sensorial</div></div>
+        <span class="btn">Ligar o motor →</span>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="bar"><i></i><i></i><i></i><span>toolkit v0.0 / cap. 07 · insight central</span></div>
+      <div class="scr doc">
+        <span class="eyebrow">Capítulo 07</span>
+        <h4>"Eu cuido de mim no intervalo entre uma coisa e outra."</h4>
+        <p>A consumidora não rejeita o autocuidado, rejeita o ritual longo. <span class="mark m-ok">A pesquisa do briefing mostra que a rotina dela tem até 3 passos</span>, e é nesse intervalo que a marca precisa caber.</p>
+        <p>Por isso o sérum não deve ser vendido como mais um passo, mas como <span class="mark m-hyp">o passo que substitui dois</span>, uma pausa curta que já conta como cuidado.</p>
+        <p>Promessa de hidratação: <span class="mark m-pend">"até 72h"</span></p>
+        <div class="note">⚠ PENDENTE · Claim numérico sem fonte no briefing. Não usar até a validação regulatória.</div>
+      </div>
+    </div>
+  </div>
+  <div class="legend" style="margin-top:20px">
+    <span><i style="background:rgba(18,18,18,.15);border-bottom:2px solid var(--ink)"></i>Dado confirmado</span>
+    <span><i style="background:rgba(36,66,245,.15);border-bottom:2px dotted var(--blue)"></i>Hipótese do motor</span>
+    <span><i style="background:rgba(255,90,31,.2);border-bottom:2px dashed var(--orange)"></i>Pendente de validação</span>
+  </div>
+  <p class="caption">Marca, produto e dados da simulação são fictícios.</p>
+</div></section>
+
+<!-- PRINCÍPIOS -->
+<section id="principios"><div class="wrap">
+  <span class="eyebrow"><b>05</b> · Decisões de design</span>
+  <h2>Orquestrar é decidir o que a IA não faz.</h2>
+  <div class="principles">
+    <div class="pr"><span class="num">01</span><h3>Nunca inventar dado</h3><p>Todo número, claim ou texto em aberto aparece marcado no corpo do documento. A regra endureceu depois da primeira revisão do cliente, e hoje é o portão mais importante do sistema.</p></div>
+    <div class="pr"><span class="num">02</span><h3>Validar em fases</h3><p>Completude, qualidade, viabilidade. E a entrega em duas ondas, estratégia antes de criação, segue a mesma lógica de aprovação que o cliente já usava.</p></div>
+    <div class="pr"><span class="num">03</span><h3>Cada ferramenta no seu lugar</h3><p>O raciocínio fica nos agentes. A ferramenta de slides só recebe o conteúdo final, nunca parâmetros brutos. Esse limite corrigiu um erro de arquitetura logo no início.</p></div>
+    <div class="pr"><span class="num">04</span><h3>Configurar uma vez</h3><p>O que precisa ser redigitado a cada sessão vira risco de inconsistência. Regras visuais, tema e estrutura ficam salvos, e um toolkit novo só troca a camada de conteúdo.</p></div>
+  </div>
+</div></section>
+
+<!-- RESULTADO -->
+<section id="resultado"><div class="wrap">
+  <span class="eyebrow"><b>06</b> · Resultado</span>
+  <h2>De semanas para menos de uma hora até a primeira versão.</h2>
+  <div class="results">
+    <div class="stat"><div class="n">&lt;1<small>h</small></div><p>do briefing preenchido ao toolkit v0.0 completo</p></div>
+    <div class="stat"><div class="n">22</div><p>capítulos gerados por toolkit, com as pendências marcadas no próprio texto</p></div>
+    <div class="stat"><div class="n">37</div><p>slides executivos no primeiro ciclo completo: v0.0, revisão da liderança de marketing, v0.1</p></div>
+  </div>
+  <p class="lead" style="margin-top:32px">O estrategista não sai da história. Ele deixa de montar o documento e passa a revisar, escolher e aprofundar.</p>
+  <div class="road">
+    <div><span class="v">v0.1</span><br>Toolkit em markdown, validado em ciclo real</div>
+    <div class="now"><span class="v">AGORA</span><br>Render automático em slides, em duas ondas</div>
+    <div><span class="v">v1.0</span><br>Saída executiva em PowerPoint</div>
+    <div><span class="v">v2.0</span><br>Geração automática de assets a partir da matriz</div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="brand">Frank&amp;Einstein</div>
+  <p>Case apresentado sem identificação do cliente. Nomes, produtos, dados e identidade visual originais foram omitidos. Telas e conteúdos de exemplo usam uma marca fictícia.</p>
+</div></footer>
+
+</body>
+</html>
